@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigPimbaTech — Soluções IoT para o Agronegócio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-deep: #1B4332;
+    --green-mid: #2D6A4F;
+    --green-accent: #40916C;
+    --sand: #F5F0E8;
+    --sand-dark: #E8DFD0;
+    --earth: #8B6F47;
+    --text: #1A1A1A;
+    --text-muted: #555;
+    --white: #FFFFFF;
+    --radius: 6px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--sand);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--green-deep);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  nav .logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.15rem;
+    letter-spacing: .02em;
+  }
+  nav .logo span { color: var(--sand-dark); font-weight: 400; }
+  nav ul { list-style: none; display: flex; gap: 1.6rem; }
+  nav a {
+    color: rgba(255,255,255,.8); text-decoration: none;
+    font-size: .82rem; font-weight: 500;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--white); }
+
+  .mobile-toggle { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+  /* ── HERO ── */
+  .hero {
+    margin-top: 56px;
+    background: var(--green-deep);
+    color: var(--white);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.15;
+    max-width: 700px;
+    margin: 0 auto 1.2rem;
+  }
+  .hero p {
+    max-width: 540px; margin: 0 auto;
+    font-size: 1.05rem;
+    color: rgba(255,255,255,.75);
+    line-height: 1.7;
+  }
+  .hero .badge {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    background: var(--green-accent);
+    color: var(--white);
+    font-size: .72rem;
+    font-weight: 600;
+    padding: .35rem .9rem;
+    border-radius: 50px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 4.5rem 2rem; }
+  .container { max-width: 860px; margin: 0 auto; }
+
+  .section-label {
+    font-size: .72rem;
+    font-weight: 600;
+    color: var(--green-accent);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: .6rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    color: var(--green-deep);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .section-intro {
+    color: var(--text-muted);
+    max-width: 620px;
+    margin-bottom: 2.5rem;
+    font-size: .95rem;
+  }
+
+  /* ── IDENTITY GRID ── */
+  .identity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+  }
+  .id-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 3px solid var(--green-accent);
+  }
+  .id-card h3 {
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--green-accent);
+    margin-bottom: .45rem;
+  }
+  .id-card p { font-size: .92rem; }
+
+  /* ── TEAM ── */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.4rem;
+  }
+  .team-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+  }
+  .team-avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--green-deep);
+    color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.1rem;
+    margin: 0 auto .9rem;
+  }
+  .team-card h3 { font-size: 1rem; margin-bottom: .2rem; }
+  .team-card .role { color: var(--green-accent); font-size: .82rem; font-weight: 600; margin-bottom: .5rem; }
+  .team-card p { font-size: .85rem; color: var(--text-muted); }
+
+  /* ── GOVERNANCE TABLE ── */
+  .gov-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .gov-table th {
+    background: var(--green-deep);
+    color: var(--white);
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: .9rem 1.2rem;
+    text-align: left;
+  }
+  .gov-table td {
+    padding: .85rem 1.2rem;
+    font-size: .9rem;
+    border-bottom: 1px solid var(--sand-dark);
+    vertical-align: top;
+  }
+  .gov-table tr:last-child td { border-bottom: none; }
+
+  /* ── PROCESS CARDS ── */
+  .process-list { display: flex; flex-direction: column; gap: 1.2rem; }
+  .process-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .process-num {
+    width: 36px; height: 36px;
+    background: var(--green-deep);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .85rem;
+    flex-shrink: 0;
+  }
+  .process-card h3 { font-size: 1rem; margin-bottom: .35rem; color: var(--green-deep); }
+  .process-card p { font-size: .88rem; color: var(--text-muted); }
+  .process-card .tag {
+    display: inline-block;
+    margin-top: .5rem;
+    font-size: .72rem;
+    background: var(--sand);
+    color: var(--earth);
+    padding: .2rem .6rem;
+    border-radius: 50px;
+    font-weight: 500;
+  }
+
+  /* ── KPI CARDS ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.2rem;
+  }
+  .kpi-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-top: 3px solid var(--earth);
+  }
+  .kpi-card h3 { font-size: .95rem; color: var(--green-deep); margin-bottom: .4rem; }
+  .kpi-card p { font-size: .85rem; color: var(--text-muted); }
+
+  /* ── PROJECT TIMELINE ── */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 4px; bottom: 4px;
+    width: 2px;
+    background: var(--green-accent);
+  }
+  .tl-item { position: relative; margin-bottom: 1.8rem; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--green-accent);
+    border: 2px solid var(--sand);
+  }
+  .tl-item h3 { font-size: .95rem; color: var(--green-deep); margin-bottom: .25rem; }
+  .tl-item .owner { font-size: .78rem; color: var(--earth); font-weight: 600; margin-bottom: .3rem; }
+  .tl-item p { font-size: .88rem; color: var(--text-muted); }
+
+  /* ── FAQ / REFLEXÃO ── */
+  .faq-list { display: flex; flex-direction: column; gap: 1.4rem; }
+  .faq-item {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+  }
+  .faq-item h3 {
+    font-size: .95rem;
+    color: var(--green-deep);
+    margin-bottom: .6rem;
+    line-height: 1.45;
+  }
+  .faq-item p { font-size: .88rem; color: var(--text-muted); }
+
+  /* ── DARK SECTION ── */
+  .dark-section {
+    background: var(--green-deep);
+    color: var(--white);
+  }
+  .dark-section .section-label { color: var(--sand-dark); }
+  .dark-section .section-title { color: var(--white); }
+  .dark-section .section-intro { color: rgba(255,255,255,.65); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0F2B1E;
+    color: rgba(255,255,255,.5);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: .8rem;
+  }
+  footer strong { color: rgba(255,255,255,.75); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    nav ul { display: none; }
+    .mobile-toggle { display: block; }
+    nav.open ul {
+      display: flex; flex-direction: column;
+      position: absolute; top: 56px; left: 0; right: 0;
+      background: var(--green-deep);
+      padding: 1rem 2rem;
+      gap: .8rem;
+    }
+    .hero { padding: 3.5rem 1.5rem 3rem; }
+    section { padding: 3rem 1.2rem; }
+    .process-card { grid-template-columns: 1fr; }
+    .process-num { margin-bottom: -.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo">BigPimba<span>Tech</span></div>
+  <button class="mobile-toggle" onclick="document.getElementById('navbar').classList.toggle('open')" aria-label="Menu">☰</button>
+  <ul>
+    <li><a href="#empresa">Empresa</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+    <li><a href="#governanca">Governança</a></li>
+    <li><a href="#processos">Processos</a></li>
+    <li><a href="#kpis">KPIs</a></li>
+    <li><a href="#projeto">Projeto</a></li>
+    <li><a href="#reflexao">Reflexão</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="badge">IoT · Agronegócio · Monitoramento de Solo</div>
+  <h1>Tecnologia que entende o solo para alimentar o futuro</h1>
+  <p>Soluções IoT que levam inteligência e conectividade ao campo, transformando dados de solo em decisões precisas para o produtor rural.</p>
+</header>
+
+<!-- EMPRESA -->
+<section id="empresa">
+  <div class="container">
+    <div class="section-label">Quem somos</div>
+    <div class="section-title">Identidade Corporativa</div>
+    <p class="section-intro">A BigPimbaTech nasce com a missão de resolver um problema real do agronegócio brasileiro: a falta de dados confiáveis sobre o solo em tempo real.</p>
+    <div class="identity-grid">
+      <div class="id-card">
+        <h3>Nicho</h3>
+        <p>Agronegócio — monitoramento de solo via sensores IoT</p>
+      </div>
+      <div class="id-card">
+        <h3>Missão</h3>
+        <p>Desenvolver soluções IoT para solos, gerando dados confiáveis para a tomada de decisão no campo.</p>
+      </div>
+      <div class="id-card">
+        <h3>Visão</h3>
+        <p>Crescer para mais áreas do agronegócio, tornando-se referência em inteligência de dados rurais.</p>
+      </div>
+      <div class="id-card">
+        <h3>Comitê de TI</h3>
+        <p>Yasmin (CEO), Alisson (CTO) e Gabriel (COO) — decisões estratégicas unificadas entre os sócios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe" class="dark-section">
+  <div class="container">
+    <div class="section-label">Papéis de Governança</div>
+    <div class="section-title">Equipe e Responsabilidades</div>
+    <p class="section-intro">Cada membro acumula funções estratégicas e operacionais, garantindo agilidade e alinhamento direto entre negócio e tecnologia.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">Y</div>
+        <h3>Yasmin</h3>
+        <div class="role">CEO · Gerente de Projetos</div>
+        <p>Responsável pela interface com o cliente, definição de escopo e alinhamento dos projetos aos objetivos de negócio.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">A</div>
+        <h3>Alisson</h3>
+        <div class="role">CTO · Desenvolvedor Principal</div>
+        <p>Lidera a arquitetura técnica, provisionamento de infraestrutura cloud e desenvolvimento de software.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">G</div>
+        <h3>Gabriel</h3>
+        <div class="role">COO · DPO</div>
+        <p>Gestão de operações em campo, deploy físico de sensores e responsável pela proteção de dados (LGPD).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOVERNANÇA -->
+<section id="governanca">
+  <div class="container">
+    <div class="section-label">Estrutura Técnica</div>
+    <div class="section-title">Definições de Governança de TI</div>
+    <p class="section-intro">Os pilares que orientam cada decisão técnica e de investimento da BigPombaTech.</p>
+    <table class="gov-table">
+      <thead>
+        <tr><th>Componente</th><th>Definição</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Princípios de TI</strong></td>
+          <td>Segurança by design, escalabilidade e alta disponibilidade no campo.</td>
+        </tr>
+        <tr>
+          <td><strong>Infraestrutura</strong></td>
+          <td>Cloud AWS/GCP, sensores físicos, gateways LoRaWAN e conectividade rural.</td>
+        </tr>
+        <tr>
+          <td><strong>Arquitetura</strong></td>
+          <td>Microsserviços, processamento na borda (Edge Computing) e APIs REST.</td>
+        </tr>
+        <tr>
+          <td><strong>Aplicações de Negócio</strong></td>
+          <td>Dashboard web de monitoramento de solo e aplicativo mobile offline-first para técnicos.</td>
+        </tr>
+        <tr>
+          <td><strong>Priorização de Investimentos</strong></td>
+          <td>P&amp;D de sensores IoT e infraestrutura de armazenamento de dados brutos.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PROCESSOS -->
+<section id="processos" style="background: var(--white);">
+  <div class="container">
+    <div class="section-label">Operação</div>
+    <div class="section-title">Processos Críticos</div>
+    <p class="section-intro">Os cinco processos que sustentam a qualidade e a confiabilidade de tudo que entregamos.</p>
+    <div class="process-list">
+      <div class="process-card" style="background: var(--sand);">
+        <div class="process-num">1</div>
+        <div>
+          <h3>Gestão de Requisitos IoT</h3>
+          <p>Define e documenta as especificações técnicas, de negócio e as restrições de comunicação entre o hardware físico e as aplicações em nuvem. Essencial para alinhar as limitações de conectividade com a engenharia de software antes do desenvolvimento.</p>
+          <span class="tag">Alinhamento hardware–software</span>
+        </div>
+      </div>
+      <div class="process-card" style="background: var(--sand);">
+        <div class="process-num">2</div>
+        <div>
+          <h3>Integração e Entrega Contínuas (CI/CD)</h3>
+          <p>Automatiza o pipeline de testes, build e deploy de novas versões do dashboard, aplicativo e firmware de sensores. Crítico para viabilizar entregas ágeis e seguras, reduzindo falhas em produção.</p>
+          <span class="tag">Deploy ágil e seguro</span>
+        </div>
+      </div>
+      <div class="process-card" style="background: var(--sand);">
+        <div class="process-num">3</div>
+        <div>
+          <h3>Controle de Qualidade e Calibração de Sensores</h3>
+          <p>Executa rotinas de testes sistêmicos, validação de acurácia de medições e verificação de resistência de hardware. Medições erradas impactam diretamente o rendimento da safra e a credibilidade da solução.</p>
+          <span class="tag">Precisão de dados</span>
+        </div>
+      </div>
+      <div class="process-card" style="background: var(--sand);">
+        <div class="process-num">4</div>
+        <div>
+          <h3>Gestão de Incidentes de Conectividade</h3>
+          <p>Monitora, categoriza, diagnostica e resolve interrupções de comunicação na infraestrutura. Indispensável devido à instabilidade intrínseca das redes de telecomunicação em áreas rurais.</p>
+          <span class="tag">Resiliência de rede</span>
+        </div>
+      </div>
+      <div class="process-card" style="background: var(--sand);">
+        <div class="process-num">5</div>
+        <div>
+          <h3>Gestão de Segurança da Informação</h3>
+          <p>Implementa protocolos de criptografia, controle de acessos (IAM), auditorias de infraestrutura e governança de dados. Protege dados agronômicos sensíveis e assegura o cumprimento da LGPD sob supervisão do DPO.</p>
+          <span class="tag">LGPD e proteção de dados</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KPIs -->
+<section id="kpis">
+  <div class="container">
+    <div class="section-label">Métricas</div>
+    <div class="section-title">Indicadores de Desempenho (KPIs)</div>
+    <p class="section-intro">Os cinco indicadores que monitoramos para garantir performance, qualidade e velocidade de entrega.</p>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <h3>Uptime dos sensores</h3>
+        <p>Percentual de tempo com hardware ativo e gerando dados. Valida eficiência energética e resistência física dos equipamentos.</p>
+      </div>
+      <div class="kpi-card">
+        <h3>Taxa de falha na transmissão</h3>
+        <p>Índice de pacotes perdidos. Audita a resiliência da arquitetura Edge e a robustez da infraestrutura LoRaWAN.</p>
+      </div>
+      <div class="kpi-card">
+        <h3>MTTR (Tempo Médio de Reparo)</h3>
+        <p>Eficiência da equipe técnica na resposta a incidentes críticos físicos ou de software, minimizando pontos cegos nos dados.</p>
+      </div>
+      <div class="kpi-card">
+        <h3>Lead Time de deploy</h3>
+        <p>Tempo da concepção de uma funcionalidade à sua disponibilidade em produção. Mede eficiência dos pipelines CI/CD.</p>
+      </div>
+      <div class="kpi-card">
+        <h3>Acurácia dos sensores</h3>
+        <p>Desvio padrão das medições em relação a padrões de controle. Métrica primária de qualidade exigida pelo cliente agro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETO SIMULADO -->
+<section id="projeto" class="dark-section">
+  <div class="container">
+    <div class="section-label">Case</div>
+    <div class="section-title">Projeto Simulado — Fazenda Santa Clara</div>
+    <p class="section-intro">Implantação de monitoramento de pH e umidade do solo para demonstrar nossa metodologia de ponta a ponta.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <h3>Kickoff e Levantamento</h3>
+        <div class="owner">Yasmin (GP)</div>
+        <p>Reunião com o cliente para definição de cobertura da área plantada, volumetria de dados e metas de negócio.</p>
+      </div>
+      <div class="tl-item">
+        <h3>Arquitetura e Setup</h3>
+        <div class="owner">Alisson (CTO)</div>
+        <p>Provisionamento de infraestrutura AWS/GCP e configuração da rede LoRaWAN baseada na topografia da fazenda.</p>
+      </div>
+      <div class="tl-item">
+        <h3>Deploy Físico (Edge)</h3>
+        <div class="owner">Gabriel (COO)</div>
+        <p>Instalação dos gateways e calibração dos sensores de pH e umidade no solo.</p>
+      </div>
+      <div class="tl-item">
+        <h3>Integração e Testes (CI/CD)</h3>
+        <div class="owner">Equipe completa</div>
+        <p>Liberação do dashboard web para gestores da fazenda e sincronização do app offline-first para agrônomos de campo.</p>
+      </div>
+      <div class="tl-item">
+        <h3>Monitoramento Contínuo</h3>
+        <div class="owner">Operação</div>
+        <p>Acompanhamento focado nos KPIs de Uptime, MTTR e Taxa de Falha de Transmissão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLEXÃO -->
+<section id="reflexao">
+  <div class="container">
+    <div class="section-label">Perguntas Críticas</div>
+    <div class="section-title">Reflexão sobre Governança</div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>A. Como a empresa define governança de TI e garante alinhamento com o negócio?</h3>
+        <p>A governança é estabelecida através de regras combinadas entre os 3 sócios que compõem o Comitê de TI. O alinhamento de negócios é garantido ao direcionar o tempo técnico exclusivamente para features de alto impacto financeiro para o cliente, implementar políticas rigorosas para mitigar riscos de apagão do sistema e auditar rotinas de segurança para proteger dados dos produtores rurais sob a supervisão do DPO.</p>
+      </div>
+      <div class="faq-item">
+        <h3>B. Quais mecanismos de monitoramento de desempenho de TI serão adotados?</h3>
+        <p>Dividem-se em três eixos de telemetria: Experiência do Produtor (acurácia da leitura, SLA do dashboard e latência); Erros e Custos (taxa de falha na transmissão LoRaWAN e controle de Opex de cloud); Entregas do Time (MTTR e Lead Time para deploy de software).</p>
+      </div>
+      <div class="faq-item">
+        <h3>C. Como a empresa propõe a integração de Agile e DevOps à Governança de TI?</h3>
+        <p>O Comitê de TI atua como guardião do backlog (Governança + Agile), priorizando investimentos para que cada Sprint entregue valor. Adoção de pipelines CI/CD com esteiras de compliance e testes automatizados de segurança (Governança + DevOps), garantindo Segurança by design sem estrangular o deploy. O ciclo funciona através de um fluxo contínuo onde dados de monitoramento retroalimentam o planejamento ágil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>BigPimbaTech</strong> — Atividade Paralela 1 · Gestão de Sistemas da Informação · Prof. Fábio Corsini</p>
+  <p style="margin-top:.4rem;">Yasmin · Alisson · Gabriel · 2026</p>
+</footer>
+
+<script>
+  // close mobile menu on link click
+  document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navbar').classList.remove('open');
+    });
+  });
+</script>
+</body>
+</html>
