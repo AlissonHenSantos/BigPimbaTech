@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BigPimbaTech — Inteligência IoT para o Agronegócio</title>
+<title>BigPimbaTech — Gestão de Serviços IoT</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -219,6 +219,90 @@
   }
   .cta-banner a:hover { opacity: .9; }
 
+  /* SERVICE MANAGEMENT */
+  .status-pill {
+    display: inline-flex; align-items: center; gap: .45rem;
+    background: rgba(92,184,92,.14); color: var(--lime);
+    border: 1px solid rgba(92,184,92,.3);
+    border-radius: 50px; padding: .35rem .8rem;
+    font-size: .72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; margin-bottom: 1.2rem;
+  }
+  .status-pill::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--lime); box-shadow: 0 0 0 4px rgba(92,184,92,.15);
+  }
+  .incident-banner {
+    background: #fff8ed; border-left: 4px solid #D8892B;
+    border-radius: var(--r); padding: 1.3rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .incident-banner strong { color: #8A541B; }
+  .incident-banner p { color: #755E42; font-size: .9rem; margin-top: .3rem; }
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem; margin-top: 1.8rem;
+  }
+  .meta-card {
+    background: var(--white); border-radius: var(--r);
+    padding: 1.2rem 1.3rem; border-top: 3px solid var(--leaf);
+  }
+  .meta-card span {
+    display: block; color: var(--leaf); font-size: .7rem;
+    font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+    margin-bottom: .35rem;
+  }
+  .meta-card p { font-size: .88rem; color: var(--text-soft); }
+  .process-card {
+    background: var(--white); border-radius: var(--r); padding: 1.5rem;
+    height: 100%; border: 1px solid var(--sand-dark);
+  }
+  .process-card .step-number {
+    color: var(--leaf); font-size: .75rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .process-card h3 { font-size: 1rem; margin: .45rem 0 .35rem; }
+  .process-card p, .process-card small { color: var(--text-soft); font-size: .83rem; }
+  .process-card small { display: block; margin-top: .8rem; color: var(--leaf); font-weight: 600; }
+  .policy-table-wrap { overflow-x: auto; }
+  .policy-table, .metric-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--r); overflow: hidden; font-size: .84rem; }
+  .policy-table th, .policy-table td, .metric-table th, .metric-table td { padding: 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--sand-dark); }
+  .policy-table th, .metric-table th { background: var(--forest); color: var(--white); font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
+  .policy-table tr:last-child td, .metric-table tr:last-child td { border-bottom: 0; }
+  .policy-table td:first-child { font-weight: 700; color: var(--leaf); white-space: nowrap; }
+  .release-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .release-card { background: var(--forest); color: var(--white); border-radius: var(--r); padding: 1.4rem; }
+  .release-card h3 { color: var(--lime); font-size: .95rem; margin-bottom: .45rem; }
+  .release-card p { color: rgba(255,255,255,.72); font-size: .84rem; }
+  .decision-box { background: var(--sand-dark); border-radius: var(--r); padding: 1.5rem; }
+  .decision-box h3 { color: var(--forest); font-size: 1rem; margin-bottom: .45rem; }
+  .decision-box p { color: var(--text-soft); font-size: .88rem; }
+  .tag-critical { color: #A64231 !important; background: #FCEBE7 !important; border-color: #F3C8BF !important; }
+  .academic-note {
+    display: inline-block; margin-bottom: 1.4rem; padding: .35rem .75rem;
+    border: 1px solid rgba(46,125,79,.25); border-radius: 50px;
+    color: var(--leaf); font-size: .72rem; font-weight: 700;
+    letter-spacing: .04em; text-transform: uppercase;
+  }
+  .care-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem;
+  }
+  .care-card {
+    background: var(--white); border-radius: var(--r); padding: 1.8rem;
+    border: 1px solid var(--sand-dark);
+  }
+  .care-card h3 { color: var(--forest); font-size: 1.05rem; margin-bottom: .65rem; }
+  .care-card p { color: var(--text-soft); font-size: .88rem; }
+  .care-card .care-label {
+    color: var(--leaf); font-size: .7rem; font-weight: 700;
+    letter-spacing: .07em; text-transform: uppercase; margin-bottom: .55rem;
+  }
+  .care-card ul { margin: .7rem 0 0 1.1rem; color: var(--text-soft); font-size: .84rem; }
+  .care-card li { margin-bottom: .25rem; }
+  @media (max-width: 700px) {
+    .care-grid { grid-template-columns: 1fr; }
+  }
+
   /* FOOTER */
   footer {
     background: #0E1F15; color: rgba(255,255,255,.4);
@@ -250,6 +334,7 @@
     <li><a href="#solucoes">Soluções</a></li>
     <li><a href="#como">Como funciona</a></li>
     <li><a href="#tecnologia">Tecnologia</a></li>
+    <li><a href="#como-cuidamos">Como cuidamos</a></li>
     <li><a href="#equipe">Equipe</a></li>
     <li><a href="#contato" class="nav-cta">Fale conosco</a></li>
   </ul>
@@ -258,9 +343,10 @@
 <!-- HERO -->
 <header class="hero">
   <div class="hero-inner">
-    <h1>Seu solo fala. A gente <em>traduz.</em></h1>
-    <p>Sensores IoT que monitoram pH, umidade e nutrientes em tempo real — para que cada decisão no campo seja baseada em dados, não em suposição.</p>
-    <a href="#contato" class="hero-btn">Agende uma conversa</a>
+    <div class="status-pill">Gestão responsável de serviços IoT</div>
+    <h1>Serviços confiáveis para decisões no <em>campo.</em></h1>
+    <p>Conheça como a BigPimbaTech atende solicitações, trata falhas, controla mudanças e acompanha a qualidade dos seus serviços.</p>
+    <a href="#como-cuidamos" class="hero-btn">Como cuidamos dos nossos serviços</a>
   </div>
 </header>
 
@@ -337,29 +423,61 @@
   </div>
 </section>
 
-<!-- EQUIPE -->
-<section id="equipe">
+<!-- COMO CUIDAMOS DOS NOSSOS SERVIÇOS -->
+<section id="como-cuidamos">
   <div class="container">
-    <div class="section-eyebrow">Quem faz acontecer</div>
+    <div class="section-eyebrow">Compromisso com nossos clientes</div>
+    <div class="section-heading">Como cuidamos dos nossos serviços</div>
+    <p class="section-desc">Esta seção apresenta, de forma simples, como a BigPimbaTech organiza o suporte ao dashboard de monitoramento de solo.</p>
+    <div class="care-grid">
+      <article class="care-card">
+        <div class="care-label">01 · Suporte</div>
+        <h3>Atendimento e suporte</h3>
+        <p>Você pode solicitar ajuda pelo e-mail ou formulário de suporte. Se esse canal estiver indisponível, atendemos pelo WhatsApp Business.</p>
+        <ul><li>Atendimento: segunda a sexta, das 7h às 18h.</li><li>Chamados críticos recebem uma primeira resposta em até 1 hora.</li><li>Esse prazo confirma o atendimento, não garante a resolução.</li></ul>
+      </article>
+      <article class="care-card">
+        <div class="care-label">02 · Falhas</div>
+        <h3>Tratamento de falhas</h3>
+        <p>Registramos cada solicitação, avaliamos seu impacto e priorizamos o que pode afetar decisões no campo.</p>
+        <ul><li>Informamos a situação durante o atendimento, não apenas ao final.</li><li>Trabalhamos para recuperar o serviço com segurança.</li><li>Depois, investigamos a causa e as formas de evitar recorrências.</li></ul>
+      </article>
+      <article class="care-card">
+        <div class="care-label">03 · Evolução</div>
+        <h3>Mudanças com controle</h3>
+        <p>Avaliamos o risco e o impacto antes de liberar novas funcionalidades ou ajustes solicitados.</p>
+        <ul><li>Testamos as mudanças antes da implantação.</li><li>Definimos uma forma de voltar atrás se necessário.</li><li>Avisamos o cliente antes e depois da alteração.</li></ul>
+      </article>
+      <article class="care-card">
+        <div class="care-label">04 · Transparência</div>
+        <h3>Qualidade e melhoria</h3>
+        <p>Acompanhamos dois indicadores para orientar melhorias, com metas propostas para esta simulação:</p>
+        <ul><li><strong>Recuperação de falhas críticas:</strong> média de até 2 horas.</li><li><strong>Falhas na transmissão de dados:</strong> até 2% por semana.</li><li>Nos próximos 30 dias, vamos padronizar os registros de suporte e avaliar os resultados. A certificação ISO/IEC 20000-1 será considerada depois da organização e avaliação dos serviços.</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe" style="background: var(--white);">
+  <div class="container">
+    <div class="section-eyebrow">Governança</div>
     <div class="section-heading">Nossa equipe</div>
     <p class="section-desc">Três sócios com responsabilidades complementares — do cliente ao código ao campo.</p>
     <div class="team-row">
       <div class="person">
         <div class="person-avatar">Y</div>
-        <h3>Yasmin</h3>
-        <div class="title">CEO</div>
+        <h3>Yasmin</h3><div class="title">CEO</div>
         <p>Ponte entre o produtor e a tecnologia. Cuida do relacionamento com clientes e garante que cada projeto entregue valor real.</p>
       </div>
       <div class="person">
         <div class="person-avatar">A</div>
-        <h3>Alisson</h3>
-        <div class="title">CTO</div>
+        <h3>Alisson</h3><div class="title">CTO</div>
         <p>Arquiteta e desenvolve toda a plataforma — do firmware dos sensores ao dashboard na nuvem.</p>
       </div>
       <div class="person">
         <div class="person-avatar">G</div>
-        <h3>Gabriel</h3>
-        <div class="title">COO</div>
+        <h3>Gabriel</h3><div class="title">COO</div>
         <p>Coloca os sensores no solo e mantém tudo rodando. Também é o responsável pela proteção de dados dos clientes.</p>
       </div>
     </div>
@@ -374,7 +492,7 @@
 </section>
 
 <footer>
-  <p><strong>BigPimbaTech</strong> · Soluções IoT para o Agronegócio</p>
+  <p><strong>BigPimbaTech</strong> · Gestão de serviços IoT para o Agronegócio</p>
   <p style="margin-top:.3rem;">© 2026 BigPimbaTech. Todos os direitos reservados.</p>
 </footer>
 
